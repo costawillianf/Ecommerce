@@ -1,0 +1,132 @@
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Fakenews</title>
+    <link rel="stylesheet" href="STYLE_loja.css">
+</head>
+
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">LOJA FAKENEWS</div>
+            <ul class="navlinks">
+                <li><a href="index_loja.html#scroll1">Início</a></li>
+                <li><a href="index_loja.html#scroll2">Produtos</a></li>
+                <li><a href="#" class="abrir-modal-carrinho">Carrinho</a></li>
+                <li><a href="index_conta.html">Conta</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MODAL DO CARRINHO -->
+    <div id="modal-carrinho" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>MEU CARRINHO</h2>
+                <button class="close-btn" id="fechar-modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="mensagem-carrinho-vazio" class="carrinho-vazio">
+                    <p>Seu carrinho está vazio!</p>
+                    <p>Adicione produtos para continuar comprando</p>
+                </div>
+                <div id="lista-itens"></div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="carrinho-total">
+                    <span class="valor-total">R$ 0,00</span>
+                </div>
+                <button class="btn-finalizar">CONCLUIR COMPRA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE ERRO -->
+    <div id="modal-erro" class="modal">
+        <div class="modal-erro-content">
+            <div class="error-icon">✕</div>
+            <h2>ERRO</h2>
+            <p>Ocorreu um erro ao realizar sua compra!</p>
+            <button class="btn-close-erro" onclick="fecharErro()">Fechar</button>
+        </div>
+    </div>
+
+    <header id="scroll1">
+        <div class="bloco_inicial">
+            <div class="logo">
+                <img src="imagens/LOGO_FAKENEWS.png" alt="Logo da empresa">
+            </div>
+        </div>
+        <div class="produto">
+            <h2>OFERTA BLACKFRIDAY</h2>
+            <img src="imagens/pastel-de-vento.jpg" alt="pastel-de-vento">
+            <h4>PASTEL DE VENTO COM NADA DENTRO</h4>
+            <div class="preco"><span class="preco-original">R$10,00</span>R$9,99</div>
+            <div class="estrelas">★★★★★</div>
+            <button class="add-carrinho">ADICIONAR AO CARRINHO</button>
+        </div>
+    </header>
+
+    <div class="imagem-bf">
+        <img src="imagens/BLACKFRIDAY_FAKENEWS.png" alt="">
+    </div>
+
+    <main id="scroll2">
+        <div class="produto">
+            <h2>OFERTA BLACKFRIDAY</h2>
+            <img src="imagens/cueca-mao.jpg" alt="cueca-para-mao">
+            <h4>CUECA PARA MÃO</h4>
+            <div class="preco"><span class="preco-original">R$100,00</span>R$4,99</div>
+            <div class="estrelas">★★</div>
+            <button class="add-carrinho">ADICIONAR AO CARRINHO</button>
+        </div>
+        <div class="produto">
+            <h2>OFERTA BLACKFRIDAY</h2>
+            <img src="imagens/tabuadas.png" alt="">
+            <h4>FIGURINHAS DA TABUADA DE 0 E DE 1</h4>
+            <div class="preco"><span class="preco-original">R$30,00</span>R$2,99</div>
+            <div class="estrelas">★★★★½</div>
+            <button class="add-carrinho">ADICIONAR AO CARRINHO</button>
+        </div>
+        <div class="produto">
+            <h2>OFERTA BLACKFRIDAY</h2>
+            <img src="imagens/XBOX_720.webp" alt="">
+            <h4>XBOX 720</h4>
+            <div class="preco"><span class="preco-original">R$3.000,00</span>R$899,90</div>
+            <div class="estrelas">★★★★★</div>
+            <button class="add-carrinho">ADICIONAR AO CARRINHO</button>
+        </div>
+        <div class="produto">
+            <h2>OFERTA BLACKFRIDAY</h2>
+            <img src="imagens/papel_higienico_ouro.webp" alt="">
+            <h4>PAPEL HIGIÊNICO DE OURO</h4>
+            <div class="preco"><span class="preco-original">R$7.000,00</span>R$6677.0</div>
+            <div class="estrelas">★★★★★</div>
+            <button class="add-carrinho">ADICIONAR AO CARRINHO</button>
+        </div>
+        <div class="produto">
+            <h2>OFERTA BLACKFRIDAY</h2>
+            <img src="imagens/nada.webp" alt="pacote-de-nada">
+            <h4>PACOTE COM NADA DENTRO</h4>
+            <div class="preco"><span class="preco-original">R$1.000.000,00</span>R$999.999,99</div>
+            <div class="estrelas">★★★★★</div>
+            <button class="add-carrinho">ADICIONAR AO CARRINHO</button>
+        </div>
+        <div class="produto">
+            <h2>OFERTA BLACKFRIDAY</h2>
+            <img src="imagens/garrafa_de_ar.webp" alt="garrafa-de-ar">
+            <h4>GARRAFA DE AR</h4>
+            <div class="preco"><span class="preco-original">R$200,00</span>R$180,00</div>
+            <div class="estrelas">★★★★★</div>
+            <button class="add-carrinho">ADICIONAR AO CARRINHO</button>
+        </div>
+    </main>
+
+    <script src="script_loja.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <!-- ===========================
+       🔹 METADADOS E CONFIGURAÇÕES BÁSICAS
+       =========================== -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Página de Login</title>
+
+  <!-- ===========================
+       🔹 CSS EXTERNO
+       =========================== -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ===========================
+       🔹 JAVASCRIPT EXTERNO
+       =========================== -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- ===========================
+       🔹 CONTAINER PRINCIPAL (CARD)
+       =========================== -->
+  <main class="card" id="auth-area">
+
+    <!-- ===========================
+         🔹 TOGGLE ENTRE LOGIN E CADASTRO
+         =========================== -->
+    <div class="mode-toggle">
+      <button type="button" id="btn-login" class="active">Entrar</button>
+      <button type="button" id="btn-signup">Criar conta</button>
+      <span id="tab-underline" class="tab-underline"></span>
+    </div>
+
+    <!-- ===========================
+         🔹 TÍTULO E SUBTÍTULO DO FORMULÁRIO
+         =========================== -->
+    <h1 id="form-title">Entrar</h1>
+    <p class="form-sub">Use seu e-mail e senha para entrar.</p>
+
+    <!-- ===========================
+         🔹 FORMULÁRIO PRINCIPAL (LOGIN / CADASTRO)
+         =========================== -->
+    <form id="auth-form" novalidate>
+
+      <!-- ===========================
+           🔹 CAMPOS COMUNS (LOGIN + CADASTRO)
+           =========================== -->
+      <label for="email">E-mail</label>
+      <input id="email" type="email" placeholder="seu@email.com" autocomplete="email" required />
+
+      <label for="password">Senha</label>
+      <input id="password" type="password" placeholder="********" autocomplete="current-password" required />
+
+      <!-- ===========================
+           🔹 CAMPOS EXTRAS — CONFIRMAR SENHA (APENAS CADASTRO)
+           =========================== -->
+      <div id="confirm-area" class="collapsible" aria-hidden="true">
+        <label for="password2">Repita a senha</label>
+        <input id="password2" type="password" placeholder="Repita a senha" autocomplete="new-password" />
+      </div>
+
+      <!-- ===========================
+           🔹 CAMPOS EXTRAS — DADOS PESSOAIS (APENAS CADASTRO)
+           =========================== -->
+      <div id="signup-extra-fields" class="collapsible" aria-hidden="true">
+
+        <!-- 🔸 Nome completo -->
+        <label for="fullname">Nome completo</label>
+        <input id="fullname" type="text" placeholder="Seu nome completo" autocomplete="name" />
+
+        <!-- 🔸 Nome de usuário -->
+        <label for="username">Nome de usuário</label>
+        <input id="username" type="text" placeholder="seu_usuario" autocomplete="username" />
+
+        <!-- 🔸 Data de nascimento -->
+        <label for="birthdate">Data de nascimento</label>
+        <input id="birthdate" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" />
+
+        <!-- 🔸 Telefone -->
+        <label for="phone">Telefone</label>
+        <input id="phone" type="text" inputmode="numeric" placeholder="(DDD) 00000-0000" />
+
+        <!-- 🔸 Estado -->
+        <label for="state">Estado</label>
+        <select id="state">
+          <option value="">Selecione seu estado</option>
+          <option value="AC">Acre</option>
+          <option value="AL">Alagoas</option>
+          <option value="AP">Amapá</option>
+          <option value="AM">Amazonas</option>
+          <option value="BA">Bahia</option>
+          <option value="CE">Ceará</option>
+          <option value="DF">Distrito Federal</option>
+          <option value="ES">Espírito Santo</option>
+          <option value="GO">Goiás</option>
+          <option value="MA">Maranhão</option>
+          <option value="MT">Mato Grosso</option>
+          <option value="MS">Mato Grosso do Sul</option>
+          <option value="MG">Minas Gerais</option>
+          <option value="PA">Pará</option>
+          <option value="PB">Paraíba</option>
+          <option value="PR">Paraná</option>
+          <option value="PE">Pernambuco</option>
+          <option value="PI">Piauí</option>
+          <option value="RJ">Rio de Janeiro</option>
+          <option value="RN">Rio Grande do Norte</option>
+          <option value="RS">Rio Grande do Sul</option>
+          <option value="RO">Rondônia</option>
+          <option value="RR">Roraima</option>
+          <option value="SC">Santa Catarina</option>
+          <option value="SP">São Paulo</option>
+          <option value="SE">Sergipe</option>
+          <option value="TO">Tocantins</option>
+        </select>
+
+        <!-- 🔸 Cidade -->
+        <label for="city">Cidade</label>
+        <input id="city" type="text" placeholder="Sua cidade" />
+
+        <!-- 🔸 CEP -->
+        <label for="cep">CEP</label>
+        <input id="cep" type="text" inputmode="numeric" placeholder="60000-000" />
+
+        <!-- 🔸 Endereço -->
+        <label for="address">Endereço</label>
+        <input id="address" type="text" placeholder="Rua, Avenida..." />
+
+        <!-- 🔸 Número -->
+        <label for="number">Número</label>
+        <input id="number" type="text" inputmode="numeric" placeholder="123" />
+
+        <!-- 🔸 Referência -->
+        <label for="reference">Referência</label>
+        <input id="reference" type="text" placeholder="Próximo ao mercado (opcional)" />
+      </div>
+
+      <!-- ===========================
+           🔹 ÁREA DE MENSAGENS DO FORMULÁRIO
+           =========================== -->
+      <div id="message" class="msg" aria-live="polite"></div>
+
+      <!-- ===========================
+           🔹 BOTÃO DE AÇÃO (SUBMIT)
+           =========================== -->
+      <div class="actions">
+        <button id="submit-btn" class="btn-primary" type="submit">Entrar</button>
+      </div>
+    </form>
+  </main>
+</body>
+
+</html>

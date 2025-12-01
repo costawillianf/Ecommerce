@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!-- ===========================
+         🔹 METADADOS E ESTILOS
+         =========================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta - Loja Fakenews</title>
+    <link rel="stylesheet" href="STYLE_conta.css">
+</head>
+
+<body>
+
+    <!-- ===========================
+         🔹 BARRA DE NAVEGAÇÃO (NAVBAR)
+         =========================== -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">LOJA FAKENEWS</div>
+            <ul class="navlinks">
+                <li><a href="index_loja.html#scroll1">Início</a></li>
+                <li><a href="index_loja.html#scroll2">Produtos</a></li>
+                <li><a href="index_loja.html">Carrinho</a></li>
+                <li><a href="index_conta.html">Conta</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===========================
+         🔹 CONTAINER GERAL DA PÁGINA
+         =========================== -->
+    <div class="conta-container">
+        <div class="conta-card">
+            <h1>Minha Conta</h1>
+
+            <!-- ===========================
+                 🔹 INFORMAÇÕES DO PERFIL
+                 =========================== -->
+            <div class="perfil-info">
+
+                <!-- Nome completo -->
+                <div class="campo">
+                    <label>Nome Completo:</label>
+                    <input type="text" id="nome" disabled>
+                </div>
+
+                <!-- Email -->
+                <div class="campo">
+                    <label>Email:</label>
+                    <input type="email" id="email" disabled class="email-readonly">
+                </div>
+
+                <!-- Nome de usuário -->
+                <div class="campo">
+                    <label>Nome de Usuário:</label>
+                    <input type="text" id="nome-usuario" disabled>
+                </div>
+
+                <!-- Telefone -->
+                <div class="campo">
+                    <label>Telefone:</label>
+                    <input type="tel" id="telefone" disabled>
+                </div>
+
+                <!-- Data de nascimento -->
+                <div class="campo">
+                    <label>Data de Nascimento:</label>
+                    <input type="date" id="data-nascimento" disabled>
+                </div>
+
+                <!-- Endereço -->
+                <div class="campo">
+                    <label>Endereço:</label>
+                    <input type="text" id="endereco" disabled>
+                </div>
+
+                <!-- Número -->
+                <div class="campo">
+                    <label>Número:</label>
+                    <input type="text" id="numero" disabled>
+                </div>
+
+                <!-- CEP -->
+                <div class="campo">
+                    <label>CEP:</label>
+                    <input type="text" id="cep" disabled>
+                </div>
+
+                <!-- Cidade -->
+                <div class="campo">
+                    <label>Cidade:</label>
+                    <input type="text" id="cidade" disabled>
+                </div>
+
+                <!-- Estado -->
+                <div class="campo">
+                    <label>Estado:</label>
+                    <input type="text" id="estado" disabled>
+                </div>
+
+                <!-- Referência -->
+                <div class="campo">
+                    <label>Referência (opcional):</label>
+                    <input type="text" id="referencia" disabled>
+                </div>
+            </div>
+
+            <!-- ===========================
+                 🔹 BOTÕES DE AÇÃO
+                 =========================== -->
+            <div class="acoes">
+                <button id="btn-editar" class="btn-editar">Editar Dados</button>
+                <button id="btn-salvar" class="btn-salvar" style="display: none;">Salvar Alterações</button>
+                <button id="btn-descartar" class="btn-descartar" style="display: none;">Descartar</button>
+                <button id="btn-sair" class="btn-sair">Sair da Conta</button>
+                <button id="btn-excluir" class="btn-excluir">Excluir Conta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===========================
+         🔹 SCRIPTS DA PÁGINA
+         =========================== -->
+    <script src="script_conta.js"></script>
+    <script src="auth-check.js"></script>
+</body>
+</html>

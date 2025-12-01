@@ -1,0 +1,471 @@
+/* ================================
+   RESET E CONFIGURAÇÕES BÁSICAS
+   ================================ */
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: black;
+    overflow-x: hidden;
+}
+
+
+
+/* ================================
+   NAV BAR
+   ================================ */
+nav {
+    position: fixed;
+    display: flex;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background-color: black;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    padding: 10px 10px;
+    color: wheat;
+}
+
+.nav-logo {
+    font-family: Impact, sans-serif;
+    font-size: x-large;
+    margin-left: 10px;
+}
+
+.navlinks {
+    display: inline-block;
+    list-style: none;
+    margin-top: 0%;
+    margin-bottom: 0%;
+    padding: 0;
+}
+.navlinks li {
+    display: inline-block;
+    margin: 2px;
+}
+.navlinks a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    background-color: inherit;
+    text-align: center;
+    line-height: 40px;
+    width: 65px;
+    height: 40px;
+    border-radius: 3px;
+    padding: 0;
+    transition: background-color 0.2s ease, color 0.1s ease;
+}
+.navlinks a:hover {
+    color: black;
+    background-color: white;
+}
+
+
+
+/* ================================
+   MODAIS GERAIS
+   ================================ */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    right: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+.modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal do Carrinho */
+.modal-content {
+    background-color: white;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+.modal-header {
+    background-color: rgb(255, 0, 55);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid black;
+}
+.modal-header h2 {
+    margin: 0;
+    font-family: "lucida console", monospace;
+}
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+.close-btn:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+.modal-body {
+    padding: 20px;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+.carrinho-vazio { 
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+.item-carrinho {
+    display: flex; 
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+    justify-content: flex-start;
+}
+.item-carrinho img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+.info-item {
+    flex: 1;
+    text-align: left;
+}
+.info-item h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+}
+.preco-item {
+    text-align: right;
+    min-width: 80px;
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-end;
+}
+.preco-item > div { 
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+.preco-item .qtd {
+    font-size: 12px;
+    color: #666;
+    display: block;
+    margin-bottom: 4px;
+}
+.preco-item .valor {
+    font-weight: bold;
+    color: black;
+}
+.modal-footer {
+    padding: 20px;
+    border-top: 1px solid #ddd;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.carrinho-total {
+    width: 100%;
+    text-align: right;
+    margin-bottom: 15px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+.btn-finalizar {
+    background-color: green;
+    color: white;
+    padding: 10px;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+.btn-finalizar:hover {
+    background-color: darkgreen;
+}
+.remover-item {
+    background: none;
+    border: none;
+    color: red;
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 10px;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+.remover-item:hover {
+    color: darkred;
+}
+
+
+
+/* ================================
+   MODAL DE ERRO
+   ================================ */
+.modal-erro-content {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: modalAppear 0.4s ease;
+}
+.modal-erro-content.shake {
+    animation: shake 0.5s ease;
+}
+.error-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: #e74c3c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    color: white;
+}
+.modal-erro-content h2 {
+    color: #e74c3c;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+.modal-erro-content p {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+.btn-close-erro {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: #e74c3c;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-close-erro:hover {
+    background: #c0392b;
+}
+
+@keyframes modalAppear {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+    20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+
+
+/* ================================
+   LAYOUT DA PÁGINA
+   ================================ */
+header {
+    width: 100%;
+    min-height: 270px;
+    display: flex;
+    padding-top: 40px;
+    padding-left: 40px;
+    padding-right: 120px;
+    margin-top: 30px;
+    background-color: wheat;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+}
+
+.logo {
+    width: 300px;
+    height: 300px;
+}
+
+@media (max-width: 999px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 65px 20px 30px 20px;
+    }
+    header .logo {
+        margin-bottom: 20px;
+        width: 90%;
+        height: auto;
+        align-items: center;
+    }
+    header .produto {
+        margin: 0 auto;
+    }
+}
+
+.imagem-bf {
+    display: flex;
+    justify-content: center;
+    background-color: black;
+    margin-bottom: 20px;
+}
+.imagem-bf img {
+    margin-top: 10px;
+    max-width: 100%;
+    height: 300px;
+    width: auto;
+    object-fit: cover;
+}
+
+
+
+/* ================================
+   PRODUTOS
+   ================================ */
+.produto {
+    background-color: white;
+    margin: 20px;
+    border-radius: 10px;
+    width: min(300px, 90%);
+    outline: 2px solid black;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+    transform-origin: center;
+}
+.produto:hover {
+    transform: scale(1.07);
+    z-index: 10;
+    position: relative;
+}
+.produto h2 {
+    display: flex;
+    color: white;
+    font-family: "Lucida Console", monospace;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(255, 0, 55);
+    width: 100%;
+    height: 37px;
+    margin: 0;
+    border-top-right-radius: 3px;
+    border-top-left-radius: 3px;
+    border-bottom: 2px solid black;
+}
+.produto img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+.produto h4 {
+    padding-top: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-top: 0px;
+    border-top: 2px solid black;
+    height: 20px;
+    align-content: center;
+    font-weight: 500;
+}
+.preco-original {
+    text-decoration: line-through;
+    font-size: small;
+    color: rgb(109, 109, 109);
+    margin-right: 5px;
+}
+.preco {
+    margin-top: 30px;
+    font-size: large;
+    font-weight: bold;
+    padding-left: 10px;
+}
+.estrelas {
+    color: gold;
+    -webkit-text-stroke: 0.8px black;
+    letter-spacing: 2px;
+    padding-left: 10px;
+    margin-top: 5px;
+}
+.add-carrinho {
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 3px solid black;
+    background-color: red;
+    margin-top: 10px;
+    width: 100%;
+    height: 40px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+.add-carrinho:active {
+    background-color: rgb(68, 0, 0);
+    box-shadow: 0px 1px 0px black;
+}
+
+main {
+    outline: 8px solid grey;
+    border-radius: 50px;
+    background-color: white;
+    display: flex;
+    min-height: 400px;
+    gap: 40px;
+    justify-content: space-evenly;
+    align-items: center;
+    align-content: center;
+    margin-left: 15vh;
+    margin-right: 15vh;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    padding-bottom: 30px;
+    padding-top: 30px;
+}
